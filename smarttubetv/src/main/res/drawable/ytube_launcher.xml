@@ -4,11 +4,50 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
-    <path android:fillColor="#08090D" android:pathData="M0,0h108v108h-108z"/>
-    <path android:fillColor="#7A0000" android:pathData="M12,7h84a8,8 0,0 1,8 8v78a8,8 0,0 1,-8 8h-84a8,8 0,0 1,-8 -8v-78a8,8 0,0 1,8 -8z"/>
-    <path android:fillColor="#F20D18" android:pathData="M13,9h82a6,6 0,0 1,6 6v78a6,6 0,0 1,-6 6h-82a6,6 0,0 1,-6 -6v-78a6,6 0,0 1,6 -6z"/>
-    <path android:fillColor="#111217" android:pathData="M17,14h74a4,4 0,0 1,4 4v72a4,4 0,0 1,-4 4h-74a4,4 0,0 1,-4 -4v-72a4,4 0,0 1,4 -4z"/>
-    <path android:fillColor="#D90012" android:pathData="M28,31c0,-5 4,-9 9,-9h34c5,0 9,4 9,9v39c0,5 -4,9 -9,9h-34c-5,0 -9,-4 -9,-9z"/>
-    <path android:fillColor="#FFFFFF" android:pathData="M47,39c-2,-1 -4,0 -4,3v17c0,3 2,4 4,3l16,-9c2,-1 2,-4 0,-5z"/>
-    <path android:fillColor="#FF3038" android:pathData="M21,82l12,0 8,8 8,-8 12,0 -15,17h-10z"/>
+
+    <!-- Deep black rounded-square body and red metallic rim -->
+    <path android:fillColor="#5B0008"
+        android:pathData="M18,3h72c8.3,0 15,6.7 15,15v72c0,8.3 -6.7,15 -15,15h-72c-8.3,0 -15,-6.7 -15,-15v-72c0,-8.3 6.7,-15 15,-15z"/>
+    <path android:fillColor="#F20B20"
+        android:pathData="M18,6h72c6.6,0 12,5.4 12,12v72c0,6.6 -5.4,12 -12,12h-72c-6.6,0 -12,-5.4 -12,-12v-72c0,-6.6 5.4,-12 12,-12z"/>
+    <path android:fillColor="#101116"
+        android:pathData="M19,10h70c5,0 9,4 9,9v70c0,5 -4,9 -9,9h-70c-5,0 -9,-4 -9,-9v-70c0,-5 4,-9 9,-9z"/>
+
+    <!-- Subtle inner highlight -->
+    <path android:fillColor="#24252B"
+        android:pathData="M19,11h70c4.4,0 8,3.6 8,8v2c-21,-6 -65,-6 -87,0v-2c0,-4.4 3.6,-8 9,-8z"/>
+
+    <!-- Orbit: silver rear arc and red front arc -->
+    <path android:fillColor="#00000000"
+        android:strokeColor="#DDE3EC"
+        android:strokeWidth="3.2"
+        android:strokeLineCap="round"
+        android:pathData="M17,56C28,31 73,22 91,37"/>
+    <path android:fillColor="#00000000"
+        android:strokeColor="#F0182A"
+        android:strokeWidth="4.2"
+        android:strokeLineCap="round"
+        android:pathData="M16,69C35,91 77,82 93,53"/>
+
+    <!-- Raised red play tile -->
+    <path android:fillColor="#65000A"
+        android:pathData="M29,27h50c5,0 9,4 9,9v34c0,5 -4,9 -9,9h-50c-5,0 -9,-4 -9,-9v-34c0,-5 4,-9 9,-9z"/>
+    <path android:fillColor="#E50920"
+        android:pathData="M29,24h50c5,0 9,4 9,9v34c0,5 -4,9 -9,9h-50c-5,0 -9,-4 -9,-9v-34c0,-5 4,-9 9,-9z"/>
+    <path android:fillColor="#FF5260"
+        android:pathData="M29,25h50c4.4,0 8,3.6 8,8v4c-18,-5 -48,-5 -66,0v-4c0,-4.4 3.6,-8 8,-8z"/>
+
+    <!-- White play triangle -->
+    <path android:fillColor="#BFC5D0"
+        android:pathData="M46,37c-2,-1.2 -4,0.2 -4,2.5v26c0,2.3 2,3.7 4,2.5l22,-13c2,-1.2 2,-3.8 0,-5z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M45,35.5c-1.7,-1 -3.5,0.2 -3.5,2.2v25.6c0,2 1.8,3.2 3.5,2.2l21.5,-12.8c1.9,-1.1 1.9,-3.3 0,-4.4z"/>
+
+    <!-- Compact stylized Y mark at the bottom -->
+    <path android:fillColor="#F21B2D"
+        android:pathData="M28,82h8l7,8 7,-8h8l-12,14h-6z"/>
+    <path android:fillColor="#FFFFFF"
+        android:pathData="M59,82h7l5,0 0,4h-5v10h-5v-10h-2z"/>
+    <path android:fillColor="#DDE3EC"
+        android:pathData="M72,86h5v6h5v-6h5v10h-15z"/>
 </vector>
