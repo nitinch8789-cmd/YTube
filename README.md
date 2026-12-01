@@ -2,7 +2,7 @@
 
 <img src=".github/assets/icon.png" width="112" height="112" alt="NewTube icon">
 
-# NewTube
+# YTube
 
 ### Built on SmartTube. Made for your phone.
 
@@ -118,10 +118,10 @@ YouTube app.
 
 | Your device | File |
 |:--|:--|
-| Almost every phone from the last ~8 years | `NewTube_<version>_arm64-v8a.apk` |
-| Older 32-bit phones | `NewTube_<version>_armeabi-v7a.apk` |
-| Not sure (any ARM phone) | `NewTube_<version>_universal.apk` (bigger) |
-| Older x86 devices and emulators | `NewTube_<version>_x86.apk` |
+| Almost every phone from the last ~8 years | `YTube_<version>_arm64-v8a.apk` |
+| Older 32-bit phones | `YTube_<version>_armeabi-v7a.apk` |
+| Not sure (any ARM phone) | `YTube_<version>_universal.apk` (bigger) |
+| Older x86 devices and emulators | `YTube_<version>_x86.apk` |
 
 - **Requires Android 7.0 or newer.** NewTube has its own package name
   (`io.github.aleixrodriala.arc`), so it installs next to SmartTube or the YouTube app.
