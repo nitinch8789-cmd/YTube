@@ -50,7 +50,6 @@ public class ExtendedHeadersSupportFragment extends HeadersSupportFragment {
                 Color.argb(125, 142, 220, 255));
         view.setBackground(popupGlass);
         view.setElevation(18f * density);
-        view.setClipToPadding(false);
     }
 
     public void setOnHeaderLongPressedListener(OnHeaderLongPressedListener listener) {
