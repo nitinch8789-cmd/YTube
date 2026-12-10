@@ -49,6 +49,13 @@ jobs:
           java -version
           chmod +x ./gradlew
 
+      # This fork uses a new applicationId and has no matching Firebase client.
+      # Firebase is optional for the CI APK; skip the upstream config to avoid
+      # Google Services rejecting the renamed package during resource processing.
+      - name: Disable upstream Firebase config for forked package
+        shell: bash
+        run: rm -f smarttubetv/google-services.json
+
       - name: Build YTube TV APK
         run: ./gradlew :smarttubetv:assembleStstableRelease --no-daemon --stacktrace
 
