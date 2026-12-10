@@ -18,7 +18,10 @@ permissions:
 
 jobs:
   build-tv:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
+    env:
+      ANDROID_HOME: /usr/local/lib/android/sdk
+      ANDROID_SDK_ROOT: /usr/local/lib/android/sdk
     steps:
       - name: Checkout source and required submodules
         uses: actions/checkout@v4
@@ -31,26 +34,31 @@ jobs:
           distribution: temurin
           java-version: '17'
 
-      # android-actions/setup-android defaults to installing the obsolete
-      # "tools" package, which no longer exists in Google's SDK repository.
-      # Explicitly install only the SDK components this legacy AGP 7.4.2 build needs.
-      - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
-        with:
-          packages: |
-            platform-tools
-            platforms;android-34
-            build-tools;34.0.0
-          accept-android-sdk-licenses: true
-
-      - name: Verify SDK and build tools
+      # The GitHub Ubuntu runner image already contains Android command-line
+      # tools. Do not use setup-android's packages input: it passes the package
+      # list as one argument and sdkmanager treats it as a single invalid package.
+      - name: Install and verify Android SDK components
+        shell: bash
         run: |
-          sdkmanager --list_installed
+          set -euxo pipefail
+          test -x "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager"
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --version
+          yes | "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" --licenses
+          "$ANDROID_HOME/cmdline-tools/latest/bin/sdkmanager" "platform-tools" "platforms;android-34" "build-tools;34.0.0"
+          test -d "$ANDROID_HOME/platforms/android-34"
+          test -d "$ANDROID_HOME/build-tools/34.0.0"
           java -version
           chmod +x ./gradlew
 
       - name: Build YTube TV APK
         run: ./gradlew :smarttubetv:assembleStstableRelease --no-daemon --stacktrace
+
+      - name: Verify APK output
+        shell: bash
+        run: |
+          set -euxo pipefail
+          find smarttubetv/build/outputs/apk/ststable/release -maxdepth 1 -type f -name '*.apk' -print
+          test -n "$(find smarttubetv/build/outputs/apk/ststable/release -maxdepth 1 -type f -name '*.apk' -print -quit)"
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
