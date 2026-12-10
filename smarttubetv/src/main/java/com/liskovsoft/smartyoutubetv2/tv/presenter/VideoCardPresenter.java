@@ -3,6 +3,8 @@ package com.liskovsoft.smartyoutubetv2.tv.presenter;
 import android.app.Activity;
 import android.content.Context;
 import android.graphics.Bitmap;
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.Drawable;
 import android.os.Build.VERSION;
 import android.util.Pair;
@@ -103,7 +105,20 @@ public class VideoCardPresenter extends LongClickPresenter {
 
         View infoField = view.findViewById(R.id.info_field);
         if (infoField != null) {
-            infoField.setBackgroundColor(backgroundColor);
+            // TV glassmorphism: translucent navy surface with a fine light edge.
+            // This intentionally uses alpha/stroke instead of real-time blur so it
+            // remains smooth on low-powered Android TV boxes.
+            float density = view.getResources().getDisplayMetrics().density;
+            GradientDrawable glass = new GradientDrawable(
+                    GradientDrawable.Orientation.TOP_BOTTOM,
+                    selected
+                            ? new int[] { Color.argb(238, 28, 57, 82), Color.argb(224, 12, 27, 43) }
+                            : new int[] { Color.argb(202, 25, 39, 57), Color.argb(190, 10, 20, 34) }
+            );
+            glass.setCornerRadius(12f * density);
+            glass.setStroke(Math.round((selected ? 2f : 1f) * density),
+                    selected ? Color.argb(235, 117, 225, 255) : Color.argb(105, 220, 240, 255));
+            infoField.setBackground(glass);
         }
 
         TextView titleText = view.findViewById(R.id.title_text);
