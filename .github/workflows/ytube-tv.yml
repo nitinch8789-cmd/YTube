@@ -1,4 +1,5 @@
 name: Build YTube TV
+# Rebuild after enabling debug signing for sideloadable release APKs.
 
 on:
   workflow_dispatch:
