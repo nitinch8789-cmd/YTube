@@ -1,0 +1,9 @@
+// Put a Maven Central mirror first for every project and buildscript classpath.
+allprojects { project ->
+    project.buildscript.repositories {
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+    }
+    project.repositories {
+        maven { url 'https://maven-central.storage-download.googleapis.com/maven2/' }
+    }
+}
