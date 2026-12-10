@@ -168,7 +168,7 @@ android {
             targetSdkVersion project.properties.compileSdkVersion
         }
         ststable {
-            // Dedicated YTube TV identity; keeps the phone build and upstream SmartTube separate.
+            // Dedicated YTube TV release identity; keeps TV installs separate from the phone build and upstream SmartTube.
             applicationId "io.github.nitinch8789.ytubetv"
             targetSdkVersion project.properties.compileSdkVersion
         }
