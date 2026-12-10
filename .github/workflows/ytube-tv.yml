@@ -1,6 +1,7 @@
 name: Build YTube TV
 # Rebuild after enabling debug signing for sideloadable release APKs.
 # Trigger glass side navigation refresh.
+# Rebuild for floating transparent popup menu.
 
 on:
   workflow_dispatch:
