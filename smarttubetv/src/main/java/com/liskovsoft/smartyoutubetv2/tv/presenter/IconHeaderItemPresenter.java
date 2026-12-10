@@ -1,7 +1,9 @@
 package com.liskovsoft.smartyoutubetv2.tv.presenter;
 
 import android.content.Context;
+import android.graphics.Color;
 import android.graphics.drawable.ColorDrawable;
+import android.graphics.drawable.GradientDrawable;
 import android.graphics.drawable.Drawable;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -46,6 +48,10 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
 
         View view = inflater.inflate(R.layout.icon_header_item, null);
         view.setAlpha(mUnselectedAlpha); // Initialize icons to be at half-opacity.
+        int horizontal = Math.round(14 * view.getResources().getDisplayMetrics().density);
+        int vertical = Math.round(9 * view.getResources().getDisplayMetrics().density);
+        view.setPadding(horizontal, vertical, horizontal, vertical);
+        view.setBackground(createGlassBackground(view, 0f));
 
         return new ViewHolder(view);
     }
@@ -94,8 +100,31 @@ public class IconHeaderItemPresenter extends RowHeaderPresenter {
     // mUnselectAlpha, and also assumes the xml inflation will return a RowHeaderView.
     @Override
     protected void onSelectLevelChanged(RowHeaderPresenter.ViewHolder holder) {
-        holder.view.setAlpha(mUnselectedAlpha + holder.getSelectLevel() *
-                (1.0f - mUnselectedAlpha));
+        float level = holder.getSelectLevel();
+        holder.view.setAlpha(mUnselectedAlpha + level * (1.0f - mUnselectedAlpha));
+        holder.view.setBackground(createGlassBackground(holder.view, level));
+    }
+
+    /**
+     * Glass side-navigation tile. The selected header receives a brighter
+     * cyan edge and a slightly stronger translucent surface. No blur pass is
+     * used, keeping D-pad navigation responsive on entry-level TV hardware.
+     */
+    private GradientDrawable createGlassBackground(View view, float level) {
+        float density = view.getResources().getDisplayMetrics().density;
+        int topAlpha = Math.round(115 + 85 * level);
+        int bottomAlpha = Math.round(82 + 88 * level);
+        GradientDrawable glass = new GradientDrawable(
+                GradientDrawable.Orientation.TOP_BOTTOM,
+                new int[] {
+                        Color.argb(topAlpha, 39, 72, 101),
+                        Color.argb(bottomAlpha, 12, 28, 48)
+                });
+        glass.setCornerRadius(14f * density);
+        int strokeAlpha = Math.round(75 + 155 * level);
+        glass.setStroke(Math.max(1, Math.round((1f + level) * density)),
+                Color.argb(strokeAlpha, 125, 218, 255));
+        return glass;
     }
 
     private final RequestListener<Drawable> mErrorListener = new RequestListener<Drawable>() {
