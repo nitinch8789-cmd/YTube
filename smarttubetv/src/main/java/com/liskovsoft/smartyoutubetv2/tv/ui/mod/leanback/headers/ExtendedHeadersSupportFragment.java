@@ -1,8 +1,12 @@
 package com.liskovsoft.smartyoutubetv2.tv.ui.mod.leanback.headers;
 
+import android.graphics.Color;
+import android.graphics.drawable.GradientDrawable;
+import android.os.Bundle;
 import android.view.KeyEvent;
 import android.view.View;
 import android.view.View.OnLayoutChangeListener;
+import androidx.annotation.Nullable;
 import androidx.leanback.app.HeadersSupportFragment;
 import androidx.leanback.widget.ItemBridgeAdapter;
 import androidx.leanback.widget.Row;
@@ -25,6 +29,28 @@ public class ExtendedHeadersSupportFragment extends HeadersSupportFragment {
 
     public ExtendedHeadersSupportFragment() {
         Helpers.setField(this, "mAdapterListener", mCustomAdapterListener);
+    }
+
+
+    @Override
+    public void onViewCreated(View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        // Floating transparent glass surface; Leanback still owns D-pad focus and navigation.
+        float density = view.getResources().getDisplayMetrics().density;
+        GradientDrawable popupGlass = new GradientDrawable(
+                GradientDrawable.Orientation.LEFT_RIGHT,
+                new int[] {
+                        Color.argb(218, 15, 31, 49),
+                        Color.argb(188, 11, 23, 39),
+                        Color.argb(145, 8, 17, 30)
+                });
+        popupGlass.setCornerRadius(22f * density);
+        popupGlass.setStroke(Math.max(1, Math.round(density)),
+                Color.argb(125, 142, 220, 255));
+        view.setBackground(popupGlass);
+        view.setElevation(18f * density);
+        view.setClipToPadding(false);
     }
 
     public void setOnHeaderLongPressedListener(OnHeaderLongPressedListener listener) {
